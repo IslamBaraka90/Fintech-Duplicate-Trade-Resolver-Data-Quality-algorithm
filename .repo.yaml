@@ -1,0 +1,29 @@
+repo_slug: "Fintech-Duplicate-Trade-Resolver-Data-Quality-algorithm"
+github: "IslamBaraka90/Fintech-Duplicate-Trade-Resolver-Data-Quality-algorithm"
+visibility: "public"
+
+derives_from:
+  topic_id: "D01-F02-A05"
+  title: "Duplicate-Trade Resolver"
+  domain_id: "D01"
+  domain: "Market Data Engineering"
+  family_id: "D01-F02"
+  family: "Cleaning and Validation"
+  source_path: "algorithms/domains/D01-market-data-engineering/D01-F02-cleaning-and-validation/D01-F02-A05-duplicate-trade-resolver"
+
+article_url: "https://thefintechbuilder.com/market-data-engineering/cleaning-and-validation/duplicate-trade-resolver/"
+languages: ["python", "typescript"]
+npm_subpath: "fintech-algorithms/market-data-engineering/cleaning-and-validation/duplicate-trade-resolver"
+
+# Split model: reader keeps the teaching snippet; this repo owns the resolver plus
+# the LINEAGE surface (trade_lineage, decision_summary, unresolved_report,
+# effective_trades). Chosen because the resolver deliberately returns EVERYTHING —
+# every arrival, decision and version — and that completeness is unreadable without
+# help. unresolved_report is the operationally critical piece: a pending correction
+# resolves cleanly, publishes cleanly, and is known to be wrong.
+#
+# PARITY FIX carried here: Python's int(1.5) silently truncated a fractional
+# `sequence` to 1 while TypeScript's Number.isInteger rejected it. A truncated
+# sequence reorders the whole replay. Python was tightened to match. The divergence
+# still exists upstream and therefore in the generated npm package.
+model: "split"
