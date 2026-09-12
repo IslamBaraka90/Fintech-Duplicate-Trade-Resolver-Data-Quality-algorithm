@@ -6,7 +6,6 @@ build-backend = "setuptools.build_meta"
 name = "fintech-duplicate-resolver"
 version = "0.1.0"
 description = "Duplicate-trade lifecycle resolution separating message identity from trade identity, with lineage, decision rollup and pending-reference reporting."
-readme = "../README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "The Fintech Builder" }]
